@@ -1,0 +1,1581 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sk Karishma - Computer Science Engineering Student, Developer, Cloud and DevOps Enthusiast.">
+<title>Sk Karishma | Developer Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --bg: #080b14;
+    --card: #111725;
+    --card2: #151e30;
+    --text: #f4f7ff;
+    --muted: #9aa8bd;
+    --accent: #8b5cf6;
+    --accent2: #06b6d4;
+    --border: rgba(255,255,255,.09);
+    --gradient: linear-gradient(120deg,#8b5cf6,#06b6d4);
+}
+
+.light {
+    --bg: #f5f7fc;
+    --card: #ffffff;
+    --card2: #edf1fa;
+    --text: #151b2b;
+    --muted: #657085;
+    --border: rgba(0,0,0,.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter',sans-serif;
+    overflow-x: hidden;
+    transition: .3s;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+.container {
+    width: min(1150px,90%);
+    margin: auto;
+}
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Space Grotesk';
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span { color: #a78bfa; }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover { color: var(--accent2); }
+
+.nav-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 22px;
+    color: var(--text);
+    background: none;
+    border: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: #7c3aed;
+    filter: blur(170px);
+    opacity: .2;
+    right: 5%;
+    top: 20%;
+    pointer-events: none;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    padding: 10px 16px;
+    background: rgba(139,92,246,.12);
+    color: #bca5ff;
+    border: 1px solid rgba(139,92,246,.3);
+    border-radius: 50px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 12px #22c55e;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(42px,6vw,75px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+}
+
+.gradient-text {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: 21px;
+    color: var(--muted);
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+.typing { color: #a78bfa; }
+
+.hero p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 570px;
+    margin: 25px 0 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: .3s;
+    border: 1px solid var(--border);
+}
+
+.btn-primary {
+    background: var(--gradient);
+    color: white;
+    border: none;
+}
+
+.btn-secondary {
+    background: var(--card);
+    color: var(--text);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(139,92,246,.2);
+}
+
+.socials {
+    display: flex;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.socials a {
+    color: var(--muted);
+    font-size: 20px;
+    transition: .3s;
+}
+
+.socials a:hover { color: var(--accent2); transform: translateY(-4px); }
+
+.profile-card {
+    background: linear-gradient(145deg,var(--card),var(--card2));
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 35px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0,0,0,.2);
+}
+
+.avatar {
+    height: 175px;
+    width: 175px;
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    background: var(--gradient);
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    font-weight: 900;
+    font-family: 'Space Grotesk';
+    color: white;
+    border: 7px solid var(--card2);
+    box-shadow: 0 0 35px rgba(139,92,246,.3);
+}
+
+.profile-card h3 { font-size: 23px; }
+.profile-card p { color: var(--muted); font-size: 13px; margin: 10px 0 20px; }
+
+.profile-tags {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* COMMON SECTIONS */
+
+section { padding: 105px 0; }
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading .small {
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk';
+    font-size: clamp(30px,4vw,43px);
+    margin: 13px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 35px;
+}
+
+.about-content,.about-info,.skill-card,.project-card,.timeline-card,.contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+}
+
+.about-content { padding: 32px; }
+
+.about-content h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.about-info { padding: 30px; }
+
+.info-item {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.info-item:last-child { border: none; }
+
+.info-item i {
+    color: #a78bfa;
+    width: 20px;
+}
+
+.info-item div span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.info-item div strong { font-size: 13px; }
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    padding: 26px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: #8b5cf6;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.skill-card h3 i {
+    color: #a78bfa;
+    margin-right: 10px;
+}
+
+.skill {
+    margin-bottom: 20px;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.skill-label span:last-child { color: var(--muted); }
+
+.progress {
+    height: 6px;
+    background: var(--card2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    width: 0;
+    background: var(--gradient);
+    border-radius: 10px;
+    transition: width 1.5s ease;
+}
+
+/* PROJECTS */
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.filter-btn.active,.filter-btn:hover {
+    background: #8b5cf6;
+    color: white;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.project-card {
+    padding: 25px;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: #8b5cf6;
+}
+
+.project-icon {
+    height: 48px;
+    width: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(139,92,246,.15);
+    color: #a78bfa;
+    border-radius: 12px;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.project-card h3 { font-size: 17px; margin-bottom: 12px; }
+
+.project-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+    flex-grow: 1;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 20px;
+}
+
+.project-tags span {
+    padding: 6px 9px;
+    background: var(--card2);
+    border-radius: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.project-links {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #a78bfa;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+.project-links a:hover { color: var(--accent2); }
+
+.project-card.hide { display: none; }
+
+/* EDUCATION */
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+    border-left: 2px solid #8b5cf6;
+    padding-left: 30px;
+}
+
+.timeline-card {
+    padding: 27px;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.timeline-card::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    left: -37px;
+    top: 32px;
+    box-shadow: 0 0 15px #8b5cf6;
+}
+
+.timeline-card .date {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.timeline-card h3 { margin: 12px 0 8px; font-size: 18px; }
+.timeline-card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+/* ACHIEVEMENTS */
+
+.achievements {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.achievement {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    text-align: center;
+    transition: .3s;
+}
+
+.achievement:hover { transform: translateY(-5px); }
+
+.achievement i {
+    font-size: 28px;
+    color: #a78bfa;
+    margin-bottom: 17px;
+}
+
+.achievement h3 { font-size: 17px; margin-bottom: 10px; }
+.achievement p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+.achievement a {
+    display: inline-block;
+    color: #a78bfa;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 25px;
+}
+
+.contact-card { padding: 30px; }
+
+.contact-card h3 { font-size: 21px; margin-bottom: 18px; }
+
+.contact-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-link i { color: #a78bfa; font-size: 18px; }
+
+form { display: grid; gap: 15px; }
+
+input,textarea {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+    color: var(--text);
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+input:focus,textarea:focus { border-color: #8b5cf6; }
+
+textarea { resize: vertical; min-height: 130px; }
+
+/* FOOTER */
+
+footer {
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+footer p { color: var(--muted); font-size: 12px; line-height: 2; }
+
+footer span { color: #a78bfa; }
+
+/* SCROLL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#topBtn {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    height: 45px;
+    width: 45px;
+    background: var(--gradient);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    display: none;
+    z-index: 999;
+}
+
+@media(max-width:900px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        padding: 25px;
+        flex-direction: column;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open { display: flex; }
+    .menu-btn { display: block; }
+
+    .hero-grid,.about-grid,.contact-grid { grid-template-columns: 1fr; }
+    .hero-grid { gap: 45px; }
+    .profile-card { max-width: 450px; width: 100%; margin: auto; }
+    .skills-grid { grid-template-columns: repeat(2,1fr); }
+    .projects-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+    section { padding: 75px 0; }
+    .hero h1 { letter-spacing: -2px; }
+    .skills-grid,.projects-grid,.achievements { grid-template-columns: 1fr; }
+    .about-content,.about-info,.contact-card { padding: 23px; }
+    .buttons .btn { justify-content: center; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">Karishma<span>.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Open navigation">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+            <div class="badge">
+                <span class="dot"></span>
+                COMPUTER SCIENCE ENGINEERING STUDENT
+            </div>
+
+            <h1>
+                Hi, I'm <span class="gradient-text">Sk Karishma</span>
+            </h1>
+
+            <h2>
+                I'm a <span class="typing" id="typing"></span>
+            </h2>
+
+            <p>
+                Passionate Computer Science Engineering student focused on
+                building intelligent web applications, solving complex
+                problems, exploring cloud technologies, and developing
+                scalable software solutions.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn btn-primary">
+                    Explore My Work <i class="fas fa-arrow-right"></i>
+                </a>
+
+                <a href="#contact" class="btn btn-secondary">
+                    Let's Connect <i class="fas fa-paper-plane"></i>
+                </a>
+            </div>
+
+            <div class="socials">
+                <a href="https://github.com/skkarishma739-tech" target="_blank" aria-label="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://linkedin.com/in/sk-karishma-36885533a" target="_blank" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://leetcode.com/" target="_blank" aria-label="LeetCode">
+                    <i class="fas fa-code"></i>
+                </a>
+                <a href="mailto:sk.karishma739@gmail.com" aria-label="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="profile-card reveal">
+            <div class="avatar">SK</div>
+            <h3>Sk Karishma</h3>
+            <p>Developer | Problem Solver | Tech Enthusiast</p>
+
+            <div class="profile-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Java</span>
+                <span class="tag">Web Development</span>
+                <span class="tag">AWS</span>
+                <span class="tag">DevOps</span>
+                <span class="tag">Data Analytics</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+        <div class="section-heading reveal">
+            <span class="small">Discover My Journey</span>
+            <h2>About <span class="gradient-text">Me</span></h2>
+            <p>Turning ideas into practical technology solutions.</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-content reveal">
+                <h3>Who Am I?</h3>
+
+                <p>
+                    I am Sk Karishma, a Computer Science and Engineering
+                    student at Vignan's Foundation for Science, Technology
+                    and Research, Vadlamudi, Guntur.
+                </p>
+
+                <p>
+                    I enjoy developing software applications, exploring
+                    artificial intelligence, working with data, and
+                    strengthening my programming and problem-solving skills.
+                </p>
+
+                <p>
+                    My learning journey includes Python, Java, Data Structures
+                    and Algorithms, GitHub, web development, cloud computing,
+                    AWS, and DevOps methodologies.
+                </p>
+
+                <p>
+                    My goal is to become a skilled software engineer and
+                    contribute to innovative, scalable, real-world projects.
+                </p>
+
+                <a href="mailto:sk.karishma739@gmail.com" class="btn btn-primary">
+                    Contact Me <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <div class="about-info reveal">
+
+                <div class="info-item">
+                    <i class="fas fa-user-graduate"></i>
+                    <div>
+                        <span>Education</span>
+                        <strong>B.Tech - Computer Science</strong>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-university"></i>
+                    <div>
+                        <span>University</span>
+                        <strong>VFSTR, Vadlamudi</strong>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <span>Location</span>
+                        <strong>Guntur, Andhra Pradesh</strong>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span>Email</span>
+                        <strong>sk.karishma739@gmail.com</strong>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fas fa-laptop-code"></i>
+                    <div>
+                        <span>Interests</span>
+                        <strong>Software Development, Cloud & AI</strong>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small">My Technical Expertise</span>
+            <h2>Technical <span class="gradient-text">Skills</span></h2>
+            <p>Technologies and tools I am learning and working with.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal">
+                <h3><i class="fas fa-code"></i> Programming</h3>
+
+                <div class="skill">
+                    <div class="skill-label"><span>Python</span><span>Basic</span></div>
+                    <div class="progress"><div data-width="65%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>Java</span><span>Learning</span></div>
+                    <div class="progress"><div data-width="45%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>Python DSA</span><span>Practicing</span></div>
+                    <div class="progress"><div data-width="60%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3><i class="fas fa-globe"></i> Web Development</h3>
+
+                <div class="skill">
+                    <div class="skill-label"><span>HTML</span><span>Learning</span></div>
+                    <div class="progress"><div data-width="75%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>CSS</span><span>Learning</span></div>
+                    <div class="progress"><div data-width="70%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>JavaScript</span><span>Learning</span></div>
+                    <div class="progress"><div data-width="55%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3><i class="fab fa-aws"></i> Cloud & DevOps</h3>
+
+                <div class="skill">
+                    <div class="skill-label"><span>AWS</span><span>Learning</span></div>
+                    <div class="progress"><div data-width="45%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>Git & GitHub</span><span>Practicing</span></div>
+                    <div class="progress"><div data-width="70%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>DevOps</span><span>Learning</span></div>
+                    <div class="progress"><div data-width="35%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3><i class="fas fa-database"></i> Data & AI</h3>
+
+                <div class="skill">
+                    <div class="skill-label"><span>Data Analytics</span><span>Practicing</span></div>
+                    <div class="progress"><div data-width="55%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>SQL</span><span>Learning</span></div>
+                    <div class="progress"><div data-width="50%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>AI / ML</span><span>Exploring</span></div>
+                    <div class="progress"><div data-width="40%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3><i class="fas fa-tools"></i> Developer Tools</h3>
+
+                <div class="skill">
+                    <div class="skill-label"><span>VS Code</span><span>Using</span></div>
+                    <div class="progress"><div data-width="80%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>Git</span><span>Practicing</span></div>
+                    <div class="progress"><div data-width="70%"></div></div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label"><span>GitHub</span><span>Using</span></div>
+                    <div class="progress"><div data-width="75%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <h3><i class="fas fa-brain"></i> Soft Skills</h3>
+
+                <div class="profile-tags">
+                    <span class="tag">Problem Solving</span>
+                    <span class="tag">Analytical Thinking</span>
+                    <span class="tag">Communication</span>
+                    <span class="tag">Teamwork</span>
+                    <span class="tag">Leadership</span>
+                    <span class="tag">Adaptability</span>
+                    <span class="tag">Quick Learning</span>
+                    <span class="tag">Time Management</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small">My Development Journey</span>
+            <h2>Featured <span class="gradient-text">Projects</span></h2>
+            <p>Applications and technical projects from my development journey.</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="web">Web Development</button>
+            <button class="filter-btn" data-filter="ai">AI / ML</button>
+            <button class="filter-btn" data-filter="data">Data Analytics</button>
+            <button class="filter-btn" data-filter="cloud">Cloud / Software</button>
+        </div>
+
+        <div class="projects-grid">
+
+            <article class="project-card reveal" data-category="ai">
+                <div class="project-icon"><i class="fas fa-paw"></i></div>
+                <h3>PashuRaksha</h3>
+                <p>
+                    Smart livestock health management platform designed
+                    to support animal health monitoring, disease awareness,
+                    and veterinary assistance.
+                </p>
+                <div class="project-tags">
+                    <span>Python</span><span>AI / ML</span><span>React</span><span>Flask</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/skkarishma739-tech" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="ai">
+                <div class="project-icon"><i class="fas fa-seedling"></i></div>
+                <h3>AgriMind AI</h3>
+                <p>
+                    AI-powered agriculture decision support platform
+                    exploring crop recommendations, soil analysis,
+                    weather insights, and disease detection.
+                </p>
+                <div class="project-tags">
+                    <span>Python</span><span>Flask</span><span>AI</span><span>ML</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/skkarishma739-tech" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="web">
+                <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>EduConnect</h3>
+                <p>
+                    Student-focused dashboard with separate student,
+                    faculty, and administrator interfaces for
+                    academic information management.
+                </p>
+                <div class="project-tags">
+                    <span>React</span><span>JavaScript</span><span>CSS</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/skkarishma739-tech" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="cloud">
+                <div class="project-icon"><i class="fas fa-cloud"></i></div>
+                <h3>NexoraStack</h3>
+                <p>
+                    Cloud architecture showcase and full-stack platform
+                    exploring API development, authentication,
+                    PostgreSQL, Redis, and deployment architecture.
+                </p>
+                <div class="project-tags">
+                    <span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/skkarishma739-tech" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="data">
+                <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Data Analytics Projects</h3>
+                <p>
+                    Exploratory data analysis and Amazon product dataset
+                    analysis using Python, data processing,
+                    visualization, and SQL.
+                </p>
+                <div class="project-tags">
+                    <span>Python</span><span>Pandas</span><span>SQL</span><span>EDA</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/skkarishma739-tech/DataAnalyst-3-techgithub.io" target="_blank">
+                        <i class="fab fa-github"></i> Repository
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="web">
+                <div class="project-icon"><i class="fas fa-wallet"></i></div>
+                <h3>FinCore / SmartFin</h3>
+                <p>
+                    Fintech application exploring financial dashboards,
+                    transaction management, savings, authentication,
+                    and AI-assisted financial insights.
+                </p>
+                <div class="project-tags">
+                    <span>React</span><span>Express</span><span>SQLite</span><span>JWT</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://smartfin-savings-and-5ptx.bolt.host" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Live Preview
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="web">
+                <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+                <h3>Flipkart E-Commerce</h3>
+                <p>
+                    E-commerce web application project exploring
+                    product browsing, user interfaces, shopping
+                    experiences, and responsive web design.
+                </p>
+                <div class="project-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/skkarishma739-tech" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="ai">
+                <div class="project-icon"><i class="fas fa-robot"></i></div>
+                <h3>Rule-Based AI Chatbot</h3>
+                <p>
+                    Interactive conversational application exploring
+                    rule-based responses and basic chatbot logic.
+                </p>
+                <div class="project-tags">
+                    <span>Python</span><span>JavaScript</span><span>AI</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/skkarishma739-tech" target="_blank">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+            </article>
+
+            <article class="project-card reveal" data-category="web">
+                <div class="project-icon"><i class="fas fa-globe"></i></div>
+                <h3>Personal Portfolio</h3>
+                <p>
+                    Personal developer portfolio highlighting
+                    programming skills, development projects,
+                    achievements, and professional profile.
+                </p>
+                <div class="project-tags">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://skkarishma739-tech.github.io/" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Portfolio
+                    </a>
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small">Academic Background</span>
+            <h2>My <span class="gradient-text">Education</span></h2>
+            <p>My academic journey and professional development.</p>
+        </div>
+
+        <div class="timeline">
+
+            <div class="timeline-card reveal">
+                <span class="date">2023 – 2027</span>
+                <h3>Bachelor of Technology – Computer Science and Engineering</h3>
+                <p>
+                    Vignan's Foundation for Science, Technology and Research,
+                    Vadlamudi, Guntur, Andhra Pradesh.
+                </p>
+            </div>
+
+            <div class="timeline-card reveal">
+                <span class="date">2026</span>
+                <h3>Scholarship for Academic Excellence</h3>
+                <p>
+                    Academic recognition listed in my educational profile.
+                </p>
+            </div>
+
+            <div class="timeline-card reveal">
+                <span class="date">Ongoing</span>
+                <h3>Technical Learning & Professional Development</h3>
+                <p>
+                    Continuous learning in Python, DSA, AWS,
+                    cloud technologies, DevOps, data analytics,
+                    and full-stack application development.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small">Beyond Academics</span>
+            <h2>Learning & <span class="gradient-text">Achievements</span></h2>
+            <p>Competitive programming, technical learning, and communities.</p>
+        </div>
+
+        <div class="achievements">
+
+            <div class="achievement reveal">
+                <i class="fas fa-laptop-code"></i>
+                <h3>LeetCode</h3>
+                <p>Practicing Data Structures and Algorithms with Python and improving problem-solving skills.</p>
+                <a href="https://leetcode.com/" target="_blank">Explore LeetCode →</a>
+            </div>
+
+            <div class="achievement reveal">
+                <i class="fas fa-code"></i>
+                <h3>CodeChef</h3>
+                <p>Competitive programming practice, coding challenges, and algorithmic problem solving.</p>
+                <a href="https://www.codechef.com/" target="_blank">Explore CodeChef →</a>
+            </div>
+
+            <div class="achievement reveal">
+                <i class="fas fa-trophy"></i>
+                <h3>Codeforces</h3>
+                <p>Developing algorithmic thinking through beginner-level competitive programming problems.</p>
+                <a href="https://codeforces.com/" target="_blank">Explore Codeforces →</a>
+            </div>
+
+            <div class="achievement reveal">
+                <i class="fab fa-aws"></i>
+                <h3>AWS Skill Builder</h3>
+                <p>Learning cloud fundamentals, IAM, AWS services, and cloud architecture.</p>
+                <a href="https://skillbuilder.aws/" target="_blank">Explore AWS →</a>
+            </div>
+
+            <div class="achievement reveal">
+                <i class="fab fa-github"></i>
+                <h3>GitHub Developer</h3>
+                <p>Building and maintaining programming repositories and application development projects.</p>
+                <a href="https://github.com/skkarishma739-tech" target="_blank">View GitHub →</a>
+            </div>
+
+            <div class="achievement reveal">
+                <i class="fas fa-users"></i>
+                <h3>Amazon ML Challenge</h3>
+                <p>Participating in a collaborative machine learning challenge with a four-member team.</p>
+                <a href="https://unstop.com/" target="_blank">Explore Unstop →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <span class="small">Get In Touch</span>
+            <h2>Let's <span class="gradient-text">Connect</span></h2>
+            <p>Have an opportunity, project, or collaboration in mind?</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-card reveal">
+                <h3>Contact Information</h3>
+                <p>
+                    I am interested in software development opportunities,
+                    internships, collaborative projects, and learning
+                    from the technology community.
+                </p>
+
+                <a href="mailto:sk.karishma739@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    sk.karishma739@gmail.com
+                </a>
+
+                <a href="https://linkedin.com/in/sk-karishma-36885533a" target="_blank" class="contact-link">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn Profile
+                </a>
+
+                <a href="https://github.com/skkarishma739-tech" target="_blank" class="contact-link">
+                    <i class="fab fa-github"></i>
+                    GitHub Profile
+                </a>
+            </div>
+
+            <div class="contact-card reveal">
+                <h3>Send Me a Message</h3>
+
+                <form id="contactForm">
+                    <input type="text" id="name" placeholder="Your Name" required>
+                    <input type="email" id="email" placeholder="Your Email" required>
+                    <input type="text" id="subject" placeholder="Subject" required>
+                    <textarea id="message" placeholder="Your Message..." required></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Send Message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>
+            Designed & Developed by <span>Sk Karishma</span>
+            <br>
+            © <span id="year"></span> Sk Karishma. All Rights Reserved.
+            <br>
+            Building • Learning • Innovating
+        </p>
+    </div>
+</footer>
+
+<button id="topBtn" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+
+    menuBtn.innerHTML = navLinks.classList.contains("open")
+        ? '<i class="fas fa-times"></i>'
+        : '<i class="fas fa-bars"></i>';
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+    });
+});
+
+// DARK / LIGHT MODE
+
+const themeBtn = document.getElementById("themeBtn");
+
+if(localStorage.getItem("portfolio-theme") === "light") {
+    document.body.classList.add("light");
+    themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+}
+
+themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("light");
+
+    const light = document.body.classList.contains("light");
+
+    themeBtn.innerHTML = light
+        ? '<i class="fas fa-moon"></i>'
+        : '<i class="fas fa-sun"></i>';
+
+    localStorage.setItem("portfolio-theme", light ? "light" : "dark");
+});
+
+// TYPING ANIMATION
+
+const words = [
+    "Software Developer",
+    "Python Programmer",
+    "Web Developer",
+    "Cloud Enthusiast",
+    "DevOps Learner",
+    "Problem Solver"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const current = words[wordIndex];
+
+    document.getElementById("typing").textContent =
+        current.substring(0,charIndex);
+
+    if(!deleting) {
+        charIndex++;
+
+        if(charIndex > current.length) {
+            deleting = true;
+            setTimeout(typeEffect,1100);
+            return;
+        }
+    } else {
+        charIndex--;
+
+        if(charIndex < 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            charIndex = 0;
+        }
+    }
+
+    setTimeout(typeEffect,deleting ? 45 : 90);
+}
+
+typeEffect();
+
+// SCROLL REVEAL
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if(entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            entry.target.querySelectorAll(".progress div").forEach(bar => {
+                bar.style.width = bar.dataset.width;
+            });
+
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal,.skill-card").forEach(el => {
+    el.classList.add("reveal");
+    observer.observe(el);
+});
+
+// PROJECT FILTERS
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const projects = document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        projects.forEach(project => {
+
+            const category = project.dataset.category;
+
+            project.classList.toggle(
+                "hide",
+                filter !== "all" && category !== filter
+            );
+
+        });
+
+    });
+
+});
+
+// CONTACT FORM
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${message}`;
+
+    window.location.href =
+        `mailto:sk.karishma739@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+
+});
+
+// BACK TO TOP
+
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+
+    topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({top:0,behavior:"smooth"});
+});
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+```
